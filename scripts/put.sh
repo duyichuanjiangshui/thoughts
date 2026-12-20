@@ -9,6 +9,15 @@ if [[ -z "$text" ]]; then
   exit 1
 fi
 
+# 允许传入带「记录：」前缀的原文，自动剥离
+text="${text#记录：}"
+text="${text#记录:}"
+text="$(echo "$text" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+if [[ -z "$text" ]]; then
+  echo "内容为空，未记录" >&2
+  exit 1
+fi
+
 now=$(date +"%Y-%m-%d %H:%M")
 month=$(date +"%Y-%m")
 day_heading="## $(date +"%Y-%m-%d %a")"
